@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Ds Portfolio</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/freepik__ds.png" rel="icon">
+  <link href="assets/img/freepik__ds.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <style>
+    .services {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .section-title p {
+      color: #aaa;
+    }
+
+    .service-card {
+      background: linear-gradient(145deg, #111, #1c1c1c);
+      border-radius: 16px;
+      padding: 35px 25px;
+      height: 100%;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,193,7,0.15), transparent);
+      opacity: 0;
+      transition: 0.4s;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 0 30px rgba(255,193,7,0.35);
+    }
+
+    .service-icon {
+      font-size: 46px;
+      color: #ffc107;
+      margin-bottom: 20px;
+    }
+
+    .service-card h5 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+
+
+    .skills {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .skill-card {
+      background: linear-gradient(145deg, #111, #1b1b1b);
+      border-radius: 16px;
+      padding: 30px;
+      height: 100%;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 0 transparent;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(255,193,7,0.35);
+    }
+
+    .skill-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .skill-icon {
+      font-size: 32px;
+      color: #ffc107;
+      margin-right: 12px;
+    }
+
+    .skill-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .progress {
+      height: 10px;
+      background: #222;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      background-color: #ffc107;
+      width: 0;
+      transition: width 1.5s ease;
+    }
+
+    .skill-percent {
+      text-align: right;
+      font-size: 14px;
+      margin-top: 5px;
+      color: #ccc;
+    }
+
+
+    .projects {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    /* Project Card */
+    .project-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #111;
+      transition: all 0.4s ease;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.15);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: 0.4s;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-overlay i {
+      font-size: 40px;
+      color: #ffc107;
+      margin-bottom: 15px;
+    }
+
+    .project-overlay h5 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .project-overlay p {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 35px rgba(255,193,7,0.35);
+    }
+
+
+
+
+    .blog {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    /* Blog Card */
+    .blog-card {
+      background: #111;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: 0.4s ease;
+      height: 100%;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 35px rgba(255,193,7,0.35);
+    }
+
+    .blog-img {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-img img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .blog-card:hover img {
+      transform: scale(1.15);
+    }
+
+    .blog-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      opacity: 0;
+      transition: 0.4s;
+    }
+
+    .blog-card:hover .blog-img::after {
+      opacity: 1;
+    }
+
+    .blog-content {
+      padding: 25px;
+    }
+
+    .blog-content h4 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .blog-content p {
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .blog-meta {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 10px;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 12px;
+      color: #ffc107;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .read-more i {
+      margin-left: 5px;
+      transition: 0.3s;
+    }
+
+    .read-more:hover i {
+      transform: translateX(6px);
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center">
+      <div class="container d-flex justify-content-center justify-content-md-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:dilhans114@gmail.com">dilhans114@gmail.com</a></i>
+          <i class="bi bi-phone d-flex align-items-center ms-4"><span>0763029980</span></i>
+        </div>
+        <div class="languages d-none d-md-flex align-items-center">
+          <ul>
+            <li>En</li>
+            <li><a href="#">Si</a></li>
+          </ul>
+        </div>
+      </div>
+    </div><!-- End Top Bar -->
+
+    <div class="branding d-flex align-items-cente">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+          <h1 class="sitename">Ds Portfolio</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="#hero" class="active">Home<br></a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#service">Service</a></li>
+            <li><a href="#skill">Skill</a></li>
+            <li><a href="#project">Project</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="assets/img/sri-lanka-hero_size-t1524808170.jpg" alt="Hero Background" data-aos="fade-in">
+    
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 d-flex flex-column align-items-center align-items-lg-start">
+            
+            <h2 data-aos="fade-up" data-aos-delay="100">
+              Hi, I'm <span>Dilhan Saliya</span>
+            </h2>
+    
+            <p data-aos="fade-up" data-aos-delay="200">
+              Web Developer • Graphic Designer • Video Editor
+            </p>
+    
+            <p data-aos="fade-up" data-aos-delay="300" class="mt-2">
+              I create modern websites, stunning graphics, and engaging videos to bring ideas to life.
+            </p>
+    
+            <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="400">
+              <a href="assets/Cv/cv.pdf.pdf" class="cta-btn">Cv</a>
+              <a href="#contact" class="cta-btn">Hire Me</a>
+            </div>
+    
+          </div>
+    
+          <div class="col-lg-4 d-flex align-items-center justify-content-center mt-5 mt-lg-0">
+            <a href="#" 
+               class="glightbox pulsating-play-btn" 
+               aria-label="Watch Showreel">
+            </a>
+          </div>
+        </div>
+      </div>
+    
+    </section>
+    
+
+    <!-- About Section -->
+<section id="about" class="about section">
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row gy-4 align-items-center">
+      
+      <!-- Image -->
+      <div class="col-lg-6 order-1 order-lg-2 text-center">
+        <img src="assets/img/Best-About-Us-Page-Examples.jpg" class="img-fluid about-img rounded" alt="About Me">
+      </div>
+
+      <!-- Content -->
+      <div class="col-lg-6 order-2 order-lg-1 content">
+
+        <h3>About Me</h3>
+        <p class="fst-italic">
+          I am a creative professional specializing in web development, graphic design, and video editing,
+          delivering visually appealing and user-friendly digital solutions.
+        </p>
+
+        <ul class="list-unstyled">
+          <li class="mb-3">
+            <i class="bi bi-code-slash text-primary me-2"></i>
+            <strong>Web Development:</strong>
+            Modern, responsive websites using HTML, CSS, Bootstrap, PHP, and MySQL.
+          </li>
+
+          <li class="mb-3">
+            <i class="bi bi-brush text-warning me-2"></i>
+            <strong>Graphic Design:</strong>
+            Creative designs including logos, banners, posters, and social media content.
+          </li>
+
+          <li class="mb-3">
+            <i class="bi bi-camera-reels text-danger me-2"></i>
+            <strong>Video Editing:</strong>
+            Professional video editing for promotions, YouTube, reels, and advertisements.
+          </li>
+        </ul>
+
+        <p>
+          With a passion for creativity and technology, I focus on delivering high-quality work that helps
+          brands grow and stand out in the digital world.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<!-- /About Section -->
+
+
+    
+
+    <!-- Menu Section -->
+    <section id="service" class="menu section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>My Services</h2>
+        <p>Professional Digital Solutions</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+    
+        <div class="row g-4">
+    
+          <!-- Web Development -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-code-slash"></i></div>
+              <h5>Frontend Web Development</h5>
+              <p>Modern, responsive UI using HTML, CSS, Bootstrap & JavaScript.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-server"></i></div>
+              <h5>Backend Web Development</h5>
+              <p>Secure backend systems using PHP, MySQL & APIs.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-phone"></i></div>
+              <h5>Mobile App Development</h5>
+              <p>Android & cross-platform app solutions.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-tools"></i></div>
+              <h5>Website Maintenance</h5>
+              <p>Bug fixes, updates, performance & security improvements.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-kanban"></i></div>
+              <h5>Web Projects</h5>
+              <p>Complete project development from idea to deployment.</p>
+            </div>
+          </div>
+    
+          <!-- Graphic Design -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-image"></i></div>
+              <h5>Banner Design</h5>
+              <p>Creative banners for websites and social media.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-easel"></i></div>
+              <h5>Poster Design</h5>
+              <p>Eye-catching posters for marketing & promotions.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-gem"></i></div>
+              <h5>Logo Design</h5>
+              <p>Unique and professional brand identities.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-credit-card"></i></div>
+              <h5>Business Card Design</h5>
+              <p>Modern & professional visiting cards.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-file-earmark-person"></i></div>
+              <h5>CV Design</h5>
+              <p>Creative & ATS-friendly CV designs.</p>
+            </div>
+          </div>
+    
+          <!-- Video Editing -->
+          <div class="col-lg-4 col-md-6 mx-auto">
+            <div class="service-card">
+              <div class="service-icon"><i class="bi bi-camera-reels"></i></div>
+              <h5>Video Editing</h5>
+              <p>YouTube videos, reels, promos with smooth effects.</p>
+            </div>
+          </div>
+    <!-- Video Editing -->
+    <div class="col-lg-4 col-md-6 mx-auto">
+      <div class="service-card">
+        <div class="service-icon"><i class="bi bi-camera-reels"></i></div>
+        <h5>Video Editing</h5>
+        <p>YouTube videos, reels, promos with smooth effects.</p>
+      </div>
+    </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JS -->
+    <script>
+      console.log("Service cards loaded successfully");
+    </script>
+    </section><!-- /Menu Section -->
+
+    <!-- Specials Section -->
+    <section id="skill" class="specials section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>My Skills</h2>
+        <p class="text-muted">Technologies & Tools I Work With</p>
+      </div><!-- End Section Title -->
+      <div class="container">
+        <div class="row g-4">
+    
+          <!-- FRONTEND -->
+          <div class="col-lg-4 col-md-6">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-filetype-html skill-icon"></i>
+                <span class="skill-title">HTML</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="95"></div>
+              </div>
+              <div class="skill-percent">95%</div>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-filetype-css skill-icon"></i>
+                <span class="skill-title">CSS / Bootstrap</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="92"></div>
+              </div>
+              <div class="skill-percent">92%</div>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-filetype-js skill-icon"></i>
+                <span class="skill-title">JavaScript / jQuery</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="88"></div>
+              </div>
+              <div class="skill-percent">88%</div>
+            </div>
+          </div>
+    
+          <!-- BACKEND -->
+          <div class="col-lg-4 col-md-6">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-filetype-php skill-icon"></i>
+                <span class="skill-title">PHP / MySQL</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="90"></div>
+              </div>
+              <div class="skill-percent">90%</div>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-database skill-icon"></i>
+                <span class="skill-title">MySQL / MongoDB</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="85"></div>
+              </div>
+              <div class="skill-percent">85%</div>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-node-plus skill-icon"></i>
+                <span class="skill-title">Node.js</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="80"></div>
+              </div>
+              <div class="skill-percent">80%</div>
+            </div>
+          </div>
+    
+          <!-- FRAMEWORKS -->
+          <div class="col-lg-4 col-md-6">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-react skill-icon"></i>
+                <span class="skill-title">React</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="78"></div>
+              </div>
+              <div class="skill-percent">78%</div>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-layers skill-icon"></i>
+                <span class="skill-title">Laravel</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="82"></div>
+              </div>
+              <div class="skill-percent">82%</div>
+            </div>
+          </div>
+    
+          <!-- OTHER -->
+          <div class="col-lg-4 col-md-6">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-cup-hot skill-icon"></i>
+                <span class="skill-title">Java / JSP / Servlet</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="75"></div>
+              </div>
+              <div class="skill-percent">75%</div>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6 mx-auto">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-code-square skill-icon"></i>
+                <span class="skill-title">C++ / .NET</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="70"></div>
+              </div>
+              <div class="skill-percent">70%</div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mx-auto">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-filetype-py skill-icon"></i>
+                <span class="skill-title">Python</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="70"></div>
+              </div>
+              <div class="skill-percent">70%</div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6 mx-auto">
+            <div class="skill-card">
+              <div class="skill-header">
+                <i class="bi bi-android2 skill-icon"></i>
+                <span class="skill-title">Android</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-percent="80"></div>
+              </div>
+              <div class="skill-percent">80%</div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Animate Progress Bars -->
+    <script>
+      $(document).ready(function () {
+        $('.progress-bar').each(function () {
+          let percent = $(this).data('percent');
+          $(this).css('width', percent + '%');
+        });
+      });
+    </script>
+      
+
+    </section><!-- /Specials Section -->
+    <section id="project" class="project section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>My Projects</h2>
+        <p class="text-muted">System & Web Application Projects</p>
+      </div>
+    
+      <div class="container">
+        <div class="row g-4">
+    
+          <!-- Project Card -->
+          <div class="col-lg-4 col-md-6">
+            <div class="project-card text-center">
+              <i class="bi bi-hospital project-icon"></i>
+              <h5>Hospital Management System</h5>
+              <p>Patient records, appointments, billing & admin control.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="project-card text-center">
+              <i class="bi bi-shop project-icon"></i>
+              <h5>Restaurant Management System</h5>
+              <p>Orders, menu, billing & staff management.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="project-card text-center">
+              <i class="bi bi-mortarboard project-icon"></i>
+              <h5>School Management System</h5>
+              <p>Students, teachers, exams & attendance.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="project-card text-center">
+              <i class="bi bi-cart-check project-icon"></i>
+              <h5>E-Commerce System</h5>
+              <p>Products, payments, orders & admin panel.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="project-card text-center">
+              <i class="bi bi-laptop project-icon"></i>
+              <h5>E-Learning System</h5>
+              <p>Courses, videos, quizzes & progress tracking.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="project-card text-center">
+              <i class="bi bi-airplane project-icon"></i>
+              <h5>Travel Management System</h5>
+              <p>Trip planning, bookings & itineraries.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="project-card text-center">
+              <i class="bi bi-map project-icon"></i>
+              <h5>Tourism Management System</h5>
+              <p>Destinations, packages & reservations.</p>
+            </div>
+          </div>
+    
+          <div class="col-lg-4 col-md-6 mx-auto">
+            <div class="project-card text-center">
+              <i class="bi bi-bus-front project-icon"></i>
+              <h5>Bus Booking System</h5>
+              <p>Seat booking, schedules & online payments.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="project-card text-center">
+              <i class="bi bi-tree project-icon"></i>
+              <h5>Plant Management System</h5>
+              <p>Plant tracking, growth monitoring, watering schedules.</p>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+    <!-- /Book A Table Section -->
+
+   <!-- Testimonials Section -->
+<section id="testimonials" class="testimonials section">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Testimonials</h2>
+    <p>What clients say about my work</p>
+  </div>
+  <!-- End Section Title -->
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="swiper init-swiper">
+      <script type="application/json" class="swiper-config">
+        {
+          "loop": true,
+          "speed": 600,
+          "autoplay": {
+            "delay": 5000
+          },
+          "slidesPerView": "auto",
+          "pagination": {
+            "el": ".swiper-pagination",
+            "type": "bullets",
+            "clickable": true
+          },
+          "breakpoints": {
+            "320": {
+              "slidesPerView": 1,
+              "spaceBetween": 40
+            },
+            "1200": {
+              "slidesPerView": 3,
+              "spaceBetween": 20
+            }
+          }
+        }
+      </script>
+
+      <div class="swiper-wrapper">
+
+        <!-- Web Development -->
+        <div class="swiper-slide">
+          <div class="testimonial-item">
+            <p>
+              <i class="bi bi-quote quote-icon-left"></i>
+              <span>
+                The web development work was outstanding. The website is fast,
+                responsive, and visually modern. Excellent backend integration
+                and clean UI design.
+              </span>
+              <i class="bi bi-quote quote-icon-right"></i>
+            </p>
+            <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
+            <h3>Dulmi Saduni</h3>
+            <h4>Customer</h4>
+          </div>
+        </div>
+        <!-- End testimonial item -->
+
+        <!-- Graphic Design -->
+        <div class="swiper-slide">
+          <div class="testimonial-item">
+            <p>
+              <i class="bi bi-quote quote-icon-left"></i>
+              <span>
+                Amazing graphic design skills! The logo, banners, and posters
+                perfectly matched our brand identity and helped improve our
+                online presence.
+              </span>
+              <i class="bi bi-quote quote-icon-right"></i>
+            </p>
+            <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
+            <h3>Sampath Herath</h3>
+            <h4>Customer</h4>
+          </div>
+        </div>
+        <!-- End testimonial item -->
+
+        <!-- Video Editing -->
+        <div class="swiper-slide">
+          <div class="testimonial-item">
+            <p>
+              <i class="bi bi-quote quote-icon-left"></i>
+              <span>
+                Professional video editing with smooth transitions, perfect
+                timing, and great effects. The final videos were engaging and
+                ideal for promotions and social media.
+              </span>
+              <i class="bi bi-quote quote-icon-right"></i>
+            </p>
+            <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
+            <h3>Amali Herath</h3>
+            <h4>Customer</h4>
+          </div>
+        </div>
+        <!-- End testimonial item -->
+
+        <!-- Full Project -->
+        <div class="swiper-slide">
+          <div class="testimonial-item">
+            <p>
+              <i class="bi bi-quote quote-icon-left"></i>
+              <span>
+                Delivered a complete project including web development,
+                graphics, and video editing. Very professional, creative,
+                and always on time.
+              </span>
+              <i class="bi bi-quote quote-icon-right"></i>
+            </p>
+            <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
+            <h3>Mahesh Herath</h3>
+            <h4>Customer</h4>
+          </div>
+        </div>
+        <!-- End testimonial item -->
+
+        <!-- Long-term Client -->
+        <div class="swiper-slide">
+          <div class="testimonial-item">
+            <p>
+              <i class="bi bi-quote quote-icon-left"></i>
+              <span>
+                Reliable, skilled, and creative. From websites to designs
+                and videos, every service exceeded expectations.
+                Highly recommended!
+              </span>
+              <i class="bi bi-quote quote-icon-right"></i>
+            </p>
+            <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
+            <h3>Ruwan Bandara</h3>
+            <h4>Customer</h4>
+          </div>
+        </div>
+        <!-- End testimonial item -->
+
+      </div>
+
+      <div class="swiper-pagination"></div>
+    </div>
+
+  </div>
+
+</section>
+<!-- /Testimonials Section -->
+
+
+    <!-- Gallery Section -->
+    <section id="blog" class="blog section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>My Blog</h2>
+          <p class="text-muted">Latest Articles & Creative Insights</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row g-4">
+    
+          <!-- Web Development -->
+          <div class="col-lg-4 col-md-6">
+            <div class="blog-card">
+              <div class="blog-img">
+                <img src="assets/img/26760925_2112.i301.031.S.m004.c13.UI and UX designers concepts isometric composition.svg" alt="Web Development">
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <i class="bi bi-code-slash"></i> Web Development
+                </div>
+                <h4>Modern Web Development</h4>
+                <p>
+                  Web development involves creating fast, responsive, and secure websites
+                  using HTML, CSS, JavaScript, Bootstrap, PHP, MySQL, and modern frameworks.
+                  A strong UI/UX and optimized backend ensure scalable digital solutions.
+                </p>
+                <a href="#" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+    
+          <!-- Graphic Design -->
+          <div class="col-lg-4 col-md-6">
+            <div class="blog-card">
+              <div class="blog-img">
+                <img src="assets/img/5757217_2975662.jpg" alt="Graphic Design">
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <i class="bi bi-brush"></i> Graphic Design
+                </div>
+                <h4>Creative Graphic Design</h4>
+                <p>
+                  Graphic design focuses on visual communication through logos, banners,
+                  posters, branding, social media creatives, and UI elements that enhance
+                  brand identity and attract audience attention.
+                </p>
+                <a href="#" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+    
+          <!-- Video Editing -->
+          <div class="col-lg-4 col-md-6 mx-auto">
+            <div class="blog-card">
+              <div class="blog-img">
+                <img src="assets/img/10782960_19199364.svg" alt="Video Editing">
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <i class="bi bi-camera-reels"></i> Video Editing
+                </div>
+                <h4>Professional Video Editing</h4>
+                <p>
+                  Video editing transforms raw footage into engaging content using smooth
+                  transitions, effects, color grading, sound design, and storytelling for
+                  YouTube, reels, promotions, and advertisements.
+                </p>
+                <a href="#" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+      console.log("Blog cards loaded successfully");
+    </script>
+
+    </section><!-- /Gallery Section -->
+
+   
+
+  <!-- Contact Section -->
+<section id="contact" class="contact section">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Contact</h2>
+    <p>Contact Us</p>
+  </div><!-- End Section Title -->
+
+  <!-- Udadumbara Map -->
+  <div class="mb-5" data-aos="fade-up" data-aos-delay="200">
+    <iframe
+      style="border:0; width: 100%; height: 400px;"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15802.678188173144!2d80.87832357619518!3d7.318904064261411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae374ccf0d8b0db%3A0xa56c5020e766f88a!2sUdadumbara%2C%20Central%20Province%2C%20Sri%20Lanka!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+      frameborder="0"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row gy-4">
+
+      <div class="col-lg-4">
+        <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+          <i class="bi bi-geo-alt flex-shrink-0"></i>
+          <div>
+            <h3>Location</h3>
+            <p>D/1/A Mahiyangana Road Udadumbara</p>
+          </div>
+        </div><!-- End Info Item -->
+
+        <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+          <i class="bi bi-telephone flex-shrink-0"></i>
+          <div>
+            <h3>Work Time</h3>
+            <p>Monday-Saturday:<br>8:00 AM - 4:30 PM</p>
+          </div>
+        </div><!-- End Info Item -->
+
+        <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+          <i class="bi bi-telephone flex-shrink-0"></i>
+          <div>
+            <h3>Call Us</h3>
+            <p>0763029980</p>
+          </div>
+        </div><!-- End Info Item -->
+
+        <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
+          <i class="bi bi-envelope flex-shrink-0"></i>
+          <div>
+            <h3>Email Us</h3>
+            <p>dilhans114@gmail.com</p>
+          </div>
+        </div><!-- End Info Item -->
+
+      </div>
+
+      <div class="col-lg-8">
+        <form class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+          <div class="row gy-4">
+
+            <div class="col-md-6">
+              <input type="text" name="name" class="form-control" placeholder=" Name" required>
+            </div>
+
+            <div class="col-md-6">
+              <input type="email" class="form-control" name="email" placeholder="Email" required>
+            </div>
+
+            <div class="col-md-12">
+              <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+            </div>
+
+            <div class="col-md-12">
+              <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
+            </div>
+
+            <div class="col-md-12 text-center">
+              <div class="loading">Loading</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Your message has been sent. Thank you!</div>
+
+              <button type="submit">Send Message</button>
+            </div>
+
+          </div>
+        </form>
+      </div><!-- End Contact Form -->
+
+    </div>
+
+  </div>
+
+</section><!-- /Contact Section -->
+
+<!-- EmailJS Integration -->
+<script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script type="text/javascript">
+  (function() {
+    emailjs.init("J3GbEXiwMg2ewoO9s"); // Replace with your EmailJS User ID
+  })();
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector(".php-email-form");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const loading = form.querySelector(".loading");
+      const error = form.querySelector(".error-message");
+      const success = form.querySelector(".sent-message");
+
+      loading.style.display = "block";
+      error.style.display = "none";
+      success.style.display = "none";
+
+      const templateParams = {
+        from_name: form.name.value,
+        from_email: form.email.value,
+        subject: form.subject.value,
+        message: form.message.value
+      };
+
+      emailjs.send("service_srfjcvr", "template_u7eisfa", templateParams)
+        .then(function(response) {
+          loading.style.display = "none";
+          success.style.display = "block";
+          form.reset();
+        }, function(err) {
+          loading.style.display = "none";
+          error.style.display = "block";
+          error.innerText = "Something went wrong. Please try again.";
+          console.error("EmailJS error:", err);
+        });
+    });
+  });
+</script>
+
+
+  </main>
+
+  <footer id="footer" class="footer">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Ds Portfolio</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>5/1/A Mahiyangana Road</p>
+            <p>Udadumbara Srilanka</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>0763029980</span></p>
+            <p><strong>Email:</strong> <span>dilhans114@gmail.com</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Skill</a></li>
+            <li><a href="#">Project</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">App Development</a></li>
+            <li><a href="#">Video Edit</a></li>
+            <li><a href="#">Graphic Design</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Subscribe for Portfolio Updates</h4>
+          <p>Get the latest updates on my projects, web development, design works, and video editing tips directly in your inbox!</p>
+          
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form d-flex">
+              <input type="email" name="email" placeholder="Your Email" required>
+              <input type="submit" value="Subscribe">
+            </div>
+            
+            <div class="loading">Loading...</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Thank you! You have successfully subscribed to portfolio updates.</div>
+          </form>
+        </div>
+        
+
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
